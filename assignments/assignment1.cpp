@@ -7,13 +7,14 @@ class Guru {
 public:
     string namaSekolah;
 
-    //default constructor
+    // Default constructor
     Guru() {
         namaSekolah = "Sekolah belum diisi";
         nama = "Nama belum diisi";
         nip = "0000000000";
     }
-    //parameterized constructor
+
+    // Parameterized constructor
     Guru(string namaSekolah, string nama, string nip) {
         this->namaSekolah = namaSekolah;
         this->nama = nama;
@@ -36,7 +37,15 @@ private:
     string nip;
 
     bool validasiNIP(string nip) {
-        return !nip.empty() && nip.length() == 10 && all_of(nip.begin(), nip.end(), ::isdigit);
+        if (nip.length() != 10) {
+            return false;
+        }
+        for (char c : nip) {
+            if (c < '0' || c > '9') {
+                return false; // False if any character is not a digit
+            }
+        }
+        return true;
     }
 
 protected:
