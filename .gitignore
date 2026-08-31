@@ -67,3 +67,8 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# macOS and IDE files
+.DS_Store
+.vscode/
+.idea/
